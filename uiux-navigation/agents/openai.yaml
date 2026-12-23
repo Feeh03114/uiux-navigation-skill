@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX — Rotas e Diálogos"
+  short_description: "Decidir entre página, modal, drawer e ação inline"
+  default_prompt: "Use $uiux-navigation para decidir se esta funcionalidade deve ser uma rota, modal, drawer ou ação inline."
