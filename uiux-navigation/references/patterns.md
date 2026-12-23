@@ -1,6 +1,6 @@
 # Practical patterns
 
-These fixtures are illustrative scenarios, not audits or claims about specific products. Adapt to actual requirements; do not treat them as rigid rules.
+These fixtures are illustrative scenarios, not audits or claims about specific products. The ERP examples use common inventory, purchase and POS flows as practical inspiration; they do not reproduce private implementation. Adapt to actual requirements; do not treat them as rigid rules.
 
 ## ERP, inventory and point of sale
 
@@ -13,6 +13,9 @@ These fixtures are illustrative scenarios, not audits or claims about specific p
 | Cashier/PDV selling items repeatedly | Route/workspace with inline actions | Keep cart, totals and frequent controls visible; avoid interruptions each item. |
 | Close cash register or cancel paid order | Route for reconciliation; critical confirmation dialog for final consequential action | Show financial consequences before committing; avoid asking for confirmation for every routine operation. |
 | Scan barcode | Inline or focused Dialog | Use overlay if camera/input requires focused attention; return to active item entry. |
+| Adjust one inventory quantity | Inline / short Dialog | Use simple editor or a reason dialog if a stock change needs explanation; escalate a multi-item reconciliation to a route. |
+| Import invoices and map catalogue items | Route/workspace with panel | Batch work, review, errors and comparison require context; avoid modal-per-line processing. |
+| Cash close from a field-sales workspace | Bounded sheet or route + confirmation when necessary | A focused sheet may serve summary/entry if short and recoverable; a full reconciliation needs its own workspace. |
 
 ## Healthcare management
 
@@ -35,6 +38,15 @@ These fixtures are illustrative scenarios, not audits or claims about specific p
 | Lead timeline and negotiations | Route or context panel | Route if ongoing work, files, communication and independent access; panel for concise overview. |
 | Schedule a visit | Dialog or calendar panel | Short bounded scheduling with availability context; escalate to route if complex. |
 | Prepare rental or purchase contract | Route | Complex review and multi-stage form; final consequential submission may require explicit confirmation. |
+
+## Additional cases
+
+| Task | Default | Rationale / exception |
+|---|---|---|
+| Mobile media editor or create calendar event with a few dependent steps | Full-screen focused modal or route | Native platforms support bounded full-screen modality; if resumable and independently addressable, prefer canonical route. |
+| Important session-expiry warning mid-form | Brief modal only if response is required; keep draft | Give clear choices to retain session or leave, and preserve recoverable non-sensitive state where appropriate. |
+| Repeated per-record inspection | Non-modal split view / route-backed panel | Preserve table/board position and keyboard operability; use full page for extensive detail. |
+| Claim of modal refactor improving productivity by a fixed percentage | No numeric claim without testing | Use observable before/after metrics and qualified user research. |
 
 ## Implementation adapters
 
